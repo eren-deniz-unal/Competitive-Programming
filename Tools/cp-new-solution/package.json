@@ -1,0 +1,51 @@
+{
+  "name": "cp-new-solution",
+  "displayName": "CP New Solution",
+  "description": "Copies Solving/main.cpp to a named file, resets main.cpp from a template, and fills the commit message.",
+  "publisher": "local",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:Solving/main.cpp"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cpSolutions.newSolution",
+        "title": "CP: New solution",
+        "icon": "$(file-add)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cpSolutions",
+          "title": "CP Solutions",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "cpSolutions": [
+        {
+          "type": "webview",
+          "id": "cpSolutions.panel",
+          "name": "New solution",
+          "icon": "media/icon.svg",
+          "when": "cpSolutions.active"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        { "command": "cpSolutions.newSolution", "when": "cpSolutions.active" }
+      ],
+      "scm/title": [
+        {
+          "command": "cpSolutions.newSolution",
+          "when": "scmProvider == git && cpSolutions.active",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
