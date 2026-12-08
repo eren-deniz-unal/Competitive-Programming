@@ -3,7 +3,7 @@
   "displayName": "CP New Solution",
   "description": "Copies Solving/main.cpp to a named file, resets main.cpp from a template, and fills the commit message.",
   "publisher": "local",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engines": { "vscode": "^1.80.0" },
   "main": "./extension.js",
   "activationEvents": ["workspaceContains:Solving/main.cpp"],

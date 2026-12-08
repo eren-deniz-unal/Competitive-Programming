@@ -7,7 +7,7 @@ const MAIN = ['Solving', 'main.cpp'];
 const TEMPLATE = ['Templates', 'template.cpp'];
 const BAD_CHARS = /[\\/:*?"<>|]/;
 
-const clean = (s) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+const clean = (s) => s.replace(/[\\/:*?"<>|;]/g, '').replace(/[,._\-]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const samePath = (a, b) => path.relative(a, b) === '';
 
 function findRoot() {
@@ -164,7 +164,7 @@ function panelHtml(nonce, cspSource) {
   const btn = document.getElementById('go');
   const preview = document.getElementById('preview');
   const status = document.getElementById('status');
-  const clean = (s) => s.replace(/\\s+/g, ' ').trim().toLowerCase();
+  const clean = (s) => s.replace(/[\\\\/:*?"<>|;]/g, '').replace(/[,._\\-]/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase();
 
   function update() {
     const n = clean(input.value);
