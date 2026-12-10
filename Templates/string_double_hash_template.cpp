@@ -4,8 +4,8 @@ using namespace std;
 
 #define ll long long
 #define endl '\n'
-#define LLMAX LONG_LONG_MAX
-#define LLMIN LONG_LONG_MIN
+#define LLMAX LLONG_MAX
+#define LLMIN LLONG_MIN
 const ll mod = (1e9) + 7;
 
 mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
